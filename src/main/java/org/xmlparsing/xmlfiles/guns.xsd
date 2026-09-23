@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="Guns">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Gun" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Model" type="xs:string"/>
+                            <xs:element name="Handy">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="One-handed"/>
+                                        <xs:enumeration value="Two-handed"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="Origin" type="xs:string"/>
+                            <xs:element name="TTC">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="FiringRangeCategory">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:enumeration value="Close"/>
+                                                    <xs:enumeration value="Medium"/>
+                                                    <xs:enumeration value="Far"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="AimingRange" type="xs:int"/>
+                                        <xs:element name="HasMagazine" type="xs:boolean"/>
+                                        <xs:element name="HasOptics" type="xs:boolean"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Materials">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Material" maxOccurs="unbounded">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:enumeration value="Steel"/>
+                                                    <xs:enumeration value="Wood"/>
+                                                    <xs:enumeration value="Polymer"/>
+                                                    <xs:enumeration value="Aluminum"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

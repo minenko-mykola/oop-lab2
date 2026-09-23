@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Guns xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="guns.xsd">
+    <Gun id="gun_01">
+        <Model>AK-47</Model>
+        <Handy>Two-handed</Handy>
+        <Origin>USSR</Origin>
+        <TTC>
+            <FiringRangeCategory>Medium</FiringRangeCategory>
+            <AimingRange>400</AimingRange>
+            <HasMagazine>true</HasMagazine>
+            <HasOptics>false</HasOptics>
+        </TTC>
+        <Materials>
+            <Material>Polymer</Material>
+            <Material>Steel</Material>
+        </Materials>
+    </Gun>
+
+    <Gun id="gun_02">
+        <Model>Glock 17</Model>
+        <Handy>One-handed</Handy>
+        <Origin>Austria</Origin>
+        <TTC>
+            <FiringRangeCategory>Close</FiringRangeCategory>
+            <AimingRange>50</AimingRange>
+            <HasMagazine>true</HasMagazine>
+            <HasOptics>false</HasOptics>
+        </TTC>
+        <Materials>
+            <Material>Polymer</Material>
+        </Materials> <!-- або інший матеріал -->
+    </Gun>
+
+    <Gun id="gun_03">
+        <Model>Glock 18</Model>
+        <Handy>One-handed</Handy>
+        <Origin>Austria</Origin>
+        <TTC>
+            <FiringRangeCategory>Close</FiringRangeCategory>
+            <AimingRange>50</AimingRange>
+            <HasMagazine>true</HasMagazine>
+            <HasOptics>false</HasOptics>
+        </TTC>
+        <Materials>
+            <Material>Polymer</Material>
+            <Material>Steel</Material>
+        </Materials> <!-- або інший матеріал -->
+    </Gun>
+</Guns>
