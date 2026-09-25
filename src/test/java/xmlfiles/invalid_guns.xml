@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Guns>
+    <Gun id="gun_01">
+        <Model>AK-47</Model>
+        <Handy>Two-handed</Handy>
+        <Origin>USSR</Origin>
+        <TTC>
+            <FiringRangeCategory>Medium</FiringRangeCategory>
+            <AimingRange>400</AimingRange>
+            <HasMagazine>true</HasMagazine>
+            <HasOptics>false</HasOptics>
+        </TTC>
+        <Materials>
+            <Material>RandomInvalidMaterial</Material>
+            <Material>Steel</Material>
+        </Materials>
+    </Gun>
+</Guns>
