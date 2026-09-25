@@ -38,4 +38,20 @@ public class TTC
     public void setHasOptics(boolean hasOptics) {
         this.hasOptics = hasOptics;
     }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (!(object instanceof TTC ttc)) return false;
+
+        return java.util.Objects.equals(this.firingRangeCategory, ttc.firingRangeCategory) &&
+                this.aimingRange == ttc.aimingRange &&
+                this.hasMagazine == ttc.hasMagazine &&
+                this.hasOptics == ttc.hasOptics;
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(firingRangeCategory, aimingRange, hasMagazine, hasOptics);
+    }
 }

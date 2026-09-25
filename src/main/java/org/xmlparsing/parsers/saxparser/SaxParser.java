@@ -1,6 +1,7 @@
 package org.xmlparsing.parsers.saxparser;
 
 import org.xmlparsing.models.Gun;
+import org.xmlparsing.parsers.exceptions.ParsingException;
 import org.xmlparsing.parsers.templates.Parser;
 
 import javax.xml.parsers.SAXParser;
@@ -37,7 +38,7 @@ public class SaxParser extends Parser
             return gunsSaxHandler.getGuns();
         }
         catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new ParsingException("Error while parsing:" + e);
         }
     }
 }

@@ -4,6 +4,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xmlparsing.models.*;
+import org.xmlparsing.parsers.exceptions.ParsingException;
 import org.xmlparsing.parsers.templates.Parser;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -42,14 +43,19 @@ public class DomParser extends Parser
         NodeList elements = (NodeList) document.getElementsByTagName("Gun");
         ArrayList<Gun> guns = new ArrayList<>();
 
-
-        for (int i = 0;i < elements.getLength();i++)
+        try
         {
-            Gun gun = parseGun(elements.item(i));
-            guns.add(gun);
-        }
+            for (int i = 0;i < elements.getLength();i++)
+            {
+                Gun gun = parseGun(elements.item(i));
+                guns.add(gun);
+            }
 
-        return guns;
+            return guns;
+        }
+        catch (Exception e) {
+            throw new ParsingException("Parsing failed:" + e);
+        }
     }
 
     private Gun parseGun(Node node)
@@ -63,12 +69,22 @@ public class DomParser extends Parser
 
             String id = element.getAttribute("id");
             String model = element.getElementsByTagName("Model").item(0).getTextContent();
+            String handy = element.getElementsByTagName("Handy").item(0).getTextContent();
             String origin = element.getElementsByTagName("Origin").item(0).getTextContent();
             String firingRangeCategory = element.getElementsByTagName("FiringRangeCategory").item(0).getTextContent();
             String aimingRange = element.getElementsByTagName("AimingRange").item(0).getTextContent();
             String hasMagazine = element.getElementsByTagName("HasMagazine").item(0).getTextContent();
             String hasOptics = element.getElementsByTagName("HasOptics").item(0).getTextContent();
             NodeList materialNodes = element.getElementsByTagName("Material");
+
+            if(handy.equalsIgnoreCase("two-handed"))
+            {
+                gun.setHandy(Handy.TwoHanded);
+            }
+            else if(handy.equalsIgnoreCase("one-handed"))
+            {
+                gun.setHandy(Handy.OneHanded);
+            }
 
             gun.setId(id);
 

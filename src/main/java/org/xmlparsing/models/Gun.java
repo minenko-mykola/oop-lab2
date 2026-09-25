@@ -58,4 +58,22 @@ public class Gun
     public void setMaterials(ArrayList<Material> materials) {
         this.materials = materials;
     }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (!(object instanceof Gun gun)) return false;
+
+        return java.util.Objects.equals(this.id, gun.id) &&
+                java.util.Objects.equals(this.model, gun.model) &&
+                this.handy == gun.handy && // enum безпечно порівнювати через == (він теж не падає, якщо якийсь null)
+                java.util.Objects.equals(this.origin, gun.origin) &&
+                java.util.Objects.equals(this.ttc, gun.ttc) &&
+                java.util.Objects.equals(this.materials, gun.materials);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(id, model, handy, origin, ttc, materials);
+    }
 }

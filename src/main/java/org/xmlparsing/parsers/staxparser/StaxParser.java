@@ -1,6 +1,7 @@
 package org.xmlparsing.parsers.staxparser;
 
 import org.xmlparsing.models.*;
+import org.xmlparsing.parsers.exceptions.ParsingException;
 import org.xmlparsing.parsers.templates.Parser;
 
 import javax.xml.stream.XMLEventReader;
@@ -75,7 +76,7 @@ public class StaxParser extends Parser
         }
         catch (Exception e)
         {
-            throw new RuntimeException("Помилка під час StAX парсингу XML: " + e.getMessage(), e);
+            throw new ParsingException("Error while parsing:" + e);
         }
 
         return guns;
